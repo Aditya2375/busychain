@@ -78,10 +78,10 @@
 
   /* follow text: a label that trails the pointer over matching elements */
   FX.followLabel = function (selector, text) {
-    if (coarse.matches || mq.matches) return;
+    if (coarse.matches || mq.matches || window.matchMedia("(hover: none)").matches) return;
     var l = document.createElement("div"); l.className = "fx-follow"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l);
     var x = 0, y = 0, cx = 0, cy = 0, on = false;
-    document.addEventListener("pointermove", function (e) { x = e.clientX; y = e.clientY; var t = e.target.closest && e.target.closest(selector);
+    document.addEventListener("pointermove", function (e) { if (e.pointerType && e.pointerType !== "mouse") { l.classList.remove("is-on"); return; } x = e.clientX; y = e.clientY; var t = e.target.closest && e.target.closest(selector);
       on = !!t; l.textContent = typeof text === "function" ? (t ? text(t) : "") : text; l.classList.toggle("is-on", on); }, { passive: true });
     (function loop() { cx += (x - cx) * .16; cy += (y - cy) * .16; l.style.transform = "translate(" + (cx + 16) + "px," + (cy + 14) + "px)"; raf(loop); })();
   };
@@ -128,3 +128,14 @@
 
   root.FX = FX;
 })(window);
+
+/* compact mobile jump bar: the header links, as a scrollable strip pinned to the bottom edge on narrow screens */
+(function () {
+  function build() {
+    var links = document.querySelectorAll("header nav a[href^='#'], .top nav a[href^='#']"); if (!links.length) return;
+    var b = document.createElement("nav"); b.className = "fx-jump"; b.setAttribute("aria-label", "Jump to section");
+    links.forEach(function (a) { var c = document.createElement("a"); c.href = a.getAttribute("href"); c.textContent = a.textContent; b.appendChild(c); });
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();

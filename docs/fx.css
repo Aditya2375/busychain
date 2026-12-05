@@ -22,3 +22,9 @@
   .fx-flash,.fx-ring,.fx-chip{display:none!important}
   .fx-book .fx-leaf{transition:none}
 }
+
+@media (hover:none),(pointer:coarse){.fx-follow{display:none!important}}
+.fx-jump{display:none}
+@media (max-width:860px){.fx-jump{display:flex;gap:6px;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:900;max-width:calc(100% - 24px);overflow-x:auto;padding:6px;border-radius:99px;background:rgba(18,18,22,.86);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.fx-jump a{flex:none;color:#fff;text-decoration:none;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:99px}.fx-jump a:active{background:rgba(255,255,255,.2)}
+body{padding-bottom:70px}}
