@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Busychain: which option contracts got busy, and how skewed is the chain</title>
+<meta name="description" content="Rank option contracts by volume against open interest and measure put-call skew with a precise definition. Dated snapshot of delayed Cboe quotes.">
+<meta name="theme-color" content="#120d1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120d1c'/%3E%3Cpath d='M6 24 L12 12 L18 19 L26 7' stroke='%23ff6b5b' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='7' r='3' fill='%234ee3ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="sun"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fx-liquid" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="nav fx-glass fx-liquid">
+  <a class="brand" href="#top">Busychain</a>
+  <nav><a href="#busy">Busy</a><a href="#heat">Heat map</a><a href="#skew">Skew</a><a href="#method">Method</a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow" id="stamp">Loading snapshot</p>
+    <h1>Which contracts<br>got <em>busy?</em></h1>
+    <p class="big" id="headline"></p>
+    <p class="lede">Two numbers from one snapshot. The first measures turnover: contracts traded divided by open interest. The second compares quoted volatility: the put near 95% of spot against the call near 105%. They answer different questions.</p>
+    <div class="pick">
+      <div class="chips" id="syms" role="tablist" aria-label="Underlying"></div>
+      <label class="sel">Expiry <select id="exp"></select></label>
+    </div>
+  </section>
+
+  <section id="busy" class="block">
+    <div class="head"><h2>Busy contracts</h2><p id="busySub"></p></div>
+    <div class="knobs">
+      <label>Minimum volume <output id="oV">100</output><input id="mv" type="range" min="10" max="2000" step="10" value="100"></label>
+      <label>Volume / open interest above <output id="oR">2.0</output><input id="mr" type="range" min="0.5" max="10" step="0.5" value="2"></label>
+      <p class="rule" id="rule"></p>
+    </div>
+    <div class="tblwrap"><table class="tbl" id="tbl"></table></div>
+  </section>
+
+  <section id="heat" class="block">
+    <div class="head"><h2>Where the turnover sits</h2><p>Strike by expiry, colored by volume over open interest. Click a cell to list its contracts.</p></div>
+    <div class="heats"><figure><figcaption>Calls</figcaption><canvas id="hc" aria-label="Call turnover heat map"></canvas></figure><figure><figcaption>Puts</figcaption><canvas id="hp" aria-label="Put turnover heat map"></canvas></figure></div>
+    <div id="cell" class="cellbox"></div>
+  </section>
+
+  <section id="skew" class="block">
+    <div class="head"><h2>Skew, defined</h2><p>Put IV minus call IV, in percentage points, for one expiry.</p></div>
+    <div class="skewgrid">
+      <div class="card"><div id="readout" class="readout"></div><svg id="smile" viewBox="0 0 640 300" role="img" aria-label="Implied volatility by strike"></svg></div>
+      <div class="card"><h3>Skew across expiries</h3><svg id="term" viewBox="0 0 640 260" role="img" aria-label="Skew by expiry"></svg><h3>Daily history</h3><svg id="hist" viewBox="0 0 640 150" role="img" aria-label="Skew history"></svg><p class="note" id="histNote"></p></div>
+    </div>
+  </section>
+
+  <section id="method" class="block method">
+    <div class="head"><h2>Method and limits</h2></div>
+    <div class="cols">
+      <div><h3>Ranking</h3><p>Each contract's volume is divided by the latest published open interest. Contracts with zero open interest are excluded. The default screen needs at least 100 contracts and a ratio above 2. The thresholds are on the page and in the saved data.</p></div>
+      <div><h3>Skew</h3><p>For one expiry: the put with strike nearest 95% of spot, the call nearest 105%. Both strikes are shown. Quotes with no bid, a crossed market, a spread wider than 50% of the midpoint, or a last trade older than five days are excluded. If no strike lands within 4 points of the target, no skew is reported.</p></div>
+      <div><h3>What a snapshot cannot tell you</h3><p>It cannot identify an aggressive buyer, the opening side, or a multi-leg trade. A high ratio can be one spread. Quotes are delayed and open interest is the prior day's figure, so the two describe different moments. The capture time is at the top.</p></div>
+    </div>
+    <p class="src">Data: Cboe delayed quotes (cboe.com), captured as dated snapshots. Only filtered contracts and derived numbers are kept. Respect the source's terms if you re-run it. Not investment advice.</p>
+  </section>
+</main>
+<footer class="foot"><span>Busychain</span><a href="https://github.com/Aditya2375/busychain">Source on GitHub</a></footer>
+<script src="fx.js"></script><script src="app.js"></script>
+</body></html>
